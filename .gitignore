@@ -40,3 +40,9 @@ scratch/
 data_import_backup/
 public/
 .antigravityignore
+
+# Planning docs
+/NEW_WORD_SELECTION_PLAN.md
+/UX_AUDIT.md
+/UX_CHANGES.md
+/ROADMAP.md
