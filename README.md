@@ -10,16 +10,28 @@
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose%20%26%20Material%203-4285F4.svg?logo=jetpackcompose&logoColor=white)](#)
 [![Room Database](https://img.shields.io/badge/Database-Room%20SQLite%20(100%25%20Offline)-orange.svg)](#)
 [![Gemini AI](https://img.shields.io/badge/AI-Google%20Gemini%20API-blue.svg?logo=google&logoColor=white)](#)
-[![Latest Release](https://img.shields.io/github/v/release/Mhdibrahim01/Qaf?color=gold&label=Release%20v4.0.0)](https://github.com/Mhdibrahim01/Qaf/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/Mhdibrahim01/Qaf?color=gold&label=Release%20v4.1.0)](https://github.com/Mhdibrahim01/Qaf/releases/latest)
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary%20%7C%20All%20Rights%20Reserved-red.svg)](LICENSE)
 
 <p align="center">
   <b>قاف (Qaf)</b> هو تطبيق أندرويد متكامل وشامل لتعلّم وإتقان اللغة الإنجليزية للمتحدثين بالعربية، يجمع بين قوة <b>محرك التعلّم التكيفي (Adaptive V2)</b>، وخوارزميات <b>التكرار المتباعد (SuperMemo SM-2)</b>، ومكتبة ضخمة تضم <b>27,435 بطاقة استذكار</b> موزعة على 13 حقيبة تخصصية، وقاموس أوفلاين فوري يضم <b>13,393 كلمة مشروحة تفصيلياً</b>، مع نصوص قراءة متدرجة وقواعد تفاعلية مدعومة بالذكاء الاصطناعي.
 </p>
 
-[📥 تحميل ملف الإصدار المباشر (Download APK v4.0.0)](https://github.com/Mhdibrahim01/Qaf/releases/latest) • [✨ مميزات الإصدار 4.0](#-أبرز-مميزات-الإصدار-40--adaptive-quiz-arabic-ui--blitz) • [📚 الحقائب المتوفرة](#-الحقائب-والمجموعات-المتوفرة-13-decks--27435-cards) • [🏗️ البنية المعمارية](#️-البنية-البرمجية-والمعمارية--architecture--tech-stack) • [🛠️ طريقة البناء](#-كيفية-بناء-التطبيق-وتشغيله-build--run) • [📋 سجل الإصدارات](CHANGELOG.md)
+[📥 تحميل ملف الإصدار المباشر (Download APK v4.1.0)](https://github.com/Mhdibrahim01/Qaf/releases/latest) • [✨ مميزات الإصدار 4.1](#-أبرز-مميزات-الإصدار-41--daily-quiz-enforcement--stability) • [📚 الحقائب المتوفرة](#-الحقائب-والمجموعات-المتوفرة-13-decks--27435-cards) • [🏗️ البنية المعمارية](#️-البنية-البرمجية-والمعمارية--architecture--tech-stack) • [🛠️ طريقة البناء](#-كيفية-بناء-التطبيق-وتشغيله-build--run) • [📋 سجل الإصدارات](CHANGELOG.md)
 
 </div>
+
+---
+
+## 🌟 أبرز مميزات الإصدار 4.1 • Daily Quiz Enforcement & Stability
+
+- **منع التعليم اليدوي للاختبار اليومي (`task_daily_quiz`)**:
+  - لا يمكن الآن إنهاء مهمة الاختبار اليومي يدويًا عبر `StudyPlanRepository.markTaskCompletedManually`؛ يجب اجتياز الاختبار فعليًا بنسبة **70% على الأقل (7/10)** لإتمام المهمة واحتساب اليوم وسلسلة التعلّم (**Streak**).
+  - تعطيل مربع/زر التعليم اليدوي لمهمة الاختبار بصريًا وتفاعليًا في الشاشة الرئيسية (`HomeScreen`) وشاشة الخطة (`PlanScreen`).
+- **إصلاح تعليق اختبارات Mini-Games (`MiniGamesHubTest`)**:
+  - حل مشكلة الـ deadlock في `preferences_persistsBestScoresForAllThreeMiniGames` عبر نقل `CoroutineScope` الخاص بـ `PreferenceDataStoreFactory` من `Dispatchers.Main` إلى `Dispatchers.IO`.
+- **تحديث بيان التحديث التلقائي (`update.json`)**:
+  - مزامنة البيان مع إصدار **`4.1.0`** (`versionCode = 9`)، وتصحيح رابط تحميل APK وبصمة SHA-256.
 
 ---
 
