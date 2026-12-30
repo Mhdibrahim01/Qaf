@@ -222,11 +222,12 @@ GEMINI_API_KEY="your_free_gemini_api_key_here"
 
 ---
 
-## 🗺️ التوثيق وخارطة الطريق (Documentation & Roadmap)
+## 🗺️ التوثيق (Documentation)
 - [📋 سجل التغييرات الكامل (CHANGELOG.md)](CHANGELOG.md)
-- [🗺️ خارطة الطريق والخصائص المستقبلية (ROADMAP.md)](ROADMAP.md)
-- [📑 خطة المحرك التكيفي V2 (ADAPTIVE_V2_PLAN.md)](docs/ADAPTIVE_V2_PLAN.md)
-- [🔍 تقرير تدقيق الجودة الشامل (ADAPTIVE_V2_AUDIT.md)](docs/ADAPTIVE_V2_AUDIT.md)
+- [🔄 آلية التحديث التلقائي (APK_UPDATE_PLAN.md)](docs/APK_UPDATE_PLAN.md)
+- [📦 أرشيف خطط وتقارير التطوير (docs/archive)](docs/archive)
+  - [خطة المحرك التكيفي V2](docs/archive/ADAPTIVE_V2_PLAN.md)
+  - [تقرير تدقيق الجودة الشامل](docs/archive/ADAPTIVE_V2_AUDIT.md)
 
 ---
 
