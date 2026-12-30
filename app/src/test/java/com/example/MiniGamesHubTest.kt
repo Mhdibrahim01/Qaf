@@ -64,7 +64,7 @@ class MiniGamesHubTest {
     @Before
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
-        testScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+        testScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         tempFile = File.createTempFile("test_minigames_prefs", ".preferences_pb")
         val dataStore = PreferenceDataStoreFactory.create(
             scope = testScope,

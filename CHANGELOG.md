@@ -5,6 +5,23 @@ The project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ---
 
+## [4.1.0] - 2026-12-30
+
+### 🐛 Fixed (الإصلاحات البرمجية)
+- **Daily Mini-Quiz Completion Enforcement (منع التعليم اليدوي للاختبار اليومي):**
+  - منع إنهاء مهمة الاختبار اليومي (`task_daily_quiz`) يدويًا من `StudyPlanRepository.markTaskCompletedManually`، مع اشتراط النجاح الفعلي بنسبة **70% على الأقل (7/10)** لإغلاق المهمة واحتساب اليوم والـ Streak.
+  - تعطيل مربع/زر التعليم اليدوي لمهمة `quiz` بصريًا وتفاعليًا في الشاشة الرئيسية ([HomeScreen.kt](app/src/main/java/com/example/ui/screens/HomeScreen.kt)) وشاشة الخطة ([PlanScreen.kt](app/src/main/java/com/example/ui/screens/PlanScreen.kt)).
+- **MiniGamesHubTest DataStore Deadlock:**
+  - إصلاح تعليق (deadlock) اختبار `MiniGamesHubTest.preferences_persistsBestScoresForAllThreeMiniGames` عبر نقل `CoroutineScope` الخاص بـ `PreferenceDataStoreFactory` من `Dispatchers.Main` إلى `Dispatchers.IO`.
+- **In-App Updater Manifest URL (`update.json`):**
+  - تحديث `update.json` لإصدار `4.1.0` (`versionCode = 9`) وإصلاح رابط التحميل (`apkUrl`) وبصمة SHA-256 لتطابق الإصدار الجديد.
+
+### 🧪 Tests (الاختبارات)
+- تحديث `ExampleRobolectricTest.verifyStudyPlanAndLocalDailyChecklistExecution` للتحقق من رفض التعليم اليدوي للاختبار اليومي وتسجيل نتيجة نجاح (`8/10`) لإتمام اليوم والـ Streak.
+- تأكيد نجاح الاختبارات المستهدفة: `verifyStudyPlanAndLocalDailyChecklistExecution`، `Phase3DailyPlanTest`، و`MiniGamesHubTest.preferences_persistsBestScoresForAllThreeMiniGames`.
+
+---
+
 ## [4.0.0] - 2026-10-31
 
 ### 🌟 Major Highlights (أبرز التحديثات الكبرى)

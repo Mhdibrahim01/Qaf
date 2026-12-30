@@ -1063,6 +1063,7 @@ private fun TaskCheckRow(
 ) {
     val isArMode = AppLanguageState.isArabic
     val isZeroDueFlashcards = (task.type == "flashcards" && task.targetCount == 0 && task.isCompleted)
+    val canManuallyToggle = task.type != "quiz" && !isZeroDueFlashcards
 
     Surface(
         modifier = modifier
@@ -1099,10 +1100,14 @@ private fun TaskCheckRow(
                         .background(if (task.isCompleted) EmeraldAccent else Color.Transparent)
                         .border(
                             width = 1.5.dp,
-                            color = if (task.isCompleted) EmeraldAccent else BorderMedium,
+                            color = when {
+                                task.isCompleted -> EmeraldAccent
+                                !canManuallyToggle -> BorderMedium.copy(alpha = 0.45f)
+                                else -> BorderMedium
+                            },
                             shape = RoundedCornerShape(6.dp)
                         )
-                        .clickable(role = Role.Checkbox) { onToggleComplete() }
+                        .clickable(enabled = canManuallyToggle, role = Role.Checkbox) { onToggleComplete() }
                         .testTag("home_task_checkbox_${task.id}"),
                     contentAlignment = Alignment.Center
                 ) {

@@ -599,20 +599,31 @@ private fun TodayTabContent(
                         verticalAlignment = Alignment.Top,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
+                        val canManuallyToggle = task.type != "quiz" &&
+                            !(task.type == "flashcards" && task.targetCount == 0 && task.isCompleted)
                         IconButton(
                             onClick = {
-                                if (todayChecklist != null) {
+                                if (todayChecklist != null && canManuallyToggle) {
                                     onToggleTask(todayChecklist.date, task.id)
                                 }
                             },
+                            enabled = canManuallyToggle,
                             modifier = Modifier
                                 .size(36.dp)
                                 .testTag("btn_toggle_${task.type}")
                         ) {
                             Icon(
                                 imageVector = if (task.isCompleted) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked,
-                                contentDescription = if (task.isCompleted) "Uncheck task" else "Complete task",
-                                tint = if (task.isCompleted) EmeraldAccent else GoldAccent,
+                                contentDescription = when {
+                                    task.type == "quiz" && !task.isCompleted -> "Pass quiz (7/10) to complete"
+                                    task.isCompleted -> "Uncheck task"
+                                    else -> "Complete task"
+                                },
+                                tint = when {
+                                    task.isCompleted -> EmeraldAccent
+                                    task.type == "quiz" -> GoldAccent.copy(alpha = 0.45f)
+                                    else -> GoldAccent
+                                },
                                 modifier = Modifier.size(24.dp)
                             )
                         }

@@ -17,6 +17,7 @@ import com.example.data.local.GrammarLessonEntity
 import com.example.data.local.PlanDailyTemplate
 import com.example.data.local.PlanStudyGoals
 import com.example.data.local.PlanWeekGoal
+import com.example.data.local.QuizResultEntity
 import com.example.data.local.GrammarProgressEntity
 import com.example.data.local.ReadingProgressEntity
 import com.example.data.local.ReadingSentenceItem
@@ -1462,22 +1463,51 @@ class ExampleRobolectricTest {
         assertEquals(mondayTasks.size, sameMondayTasks.size)
         assertEquals(mondayTasks.map { it.id }, sameMondayTasks.map { it.id })
 
-        // 4. Mark tasks completed and verify streak
-        mondayTasks.forEach { task ->
+        // 4. Mark non-quiz tasks completed manually; verify quiz cannot be manually checked off
+        val mondayQuizTask = mondayTasks.first { it.type == "quiz" }
+        mondayTasks.filter { it.type != "quiz" }.forEach { task ->
             planRepo.markTaskCompletedManually(mondayChecklist.date, task.id)
         }
+        val afterManualQuizToggle = planRepo.markTaskCompletedManually(mondayChecklist.date, mondayQuizTask.id)
+        assertFalse("Quiz task must not be manually checkable", afterManualQuizToggle.isCompleted)
+
+        // Pass the Daily Mini-Quiz (>= 7/10) to complete Monday
+        dao.insertQuizResult(
+            QuizResultEntity(
+                date = mondayChecklist.date,
+                quizType = "daily_mini",
+                skill = "overall",
+                totalQuestions = 10,
+                correctAnswers = 8,
+                accuracyPercent = 80f,
+                timestamp = timeProvider.currentTimeMillis()
+            )
+        )
         val completedMonday = planRepo.getOrCreateDailyChecklist(mondayChecklist.date)
         assertTrue(completedMonday.isCompleted)
         val streakDay1 = planRepo.computeStreak()
         assertEquals(1, streakDay1)
 
-        // Advance to Tuesday and complete it
+        // Advance to Tuesday and complete it (including passing the Daily Mini-Quiz)
         timeProvider.advanceDays(1)
         val tuesdayChecklist = planRepo.getOrCreateDailyChecklist(timeProvider.todayDateString())
         val tuesdayTasks = json.decodeFromString<List<DailyTaskItem>>(tuesdayChecklist.tasksJson)
-        tuesdayTasks.forEach { task ->
+        tuesdayTasks.filter { it.type != "quiz" }.forEach { task ->
             planRepo.markTaskCompletedManually(tuesdayChecklist.date, task.id)
         }
+        dao.insertQuizResult(
+            QuizResultEntity(
+                date = tuesdayChecklist.date,
+                quizType = "daily_mini",
+                skill = "overall",
+                totalQuestions = 10,
+                correctAnswers = 8,
+                accuracyPercent = 80f,
+                timestamp = timeProvider.currentTimeMillis()
+            )
+        )
+        val completedTuesday = planRepo.getOrCreateDailyChecklist(tuesdayChecklist.date)
+        assertTrue(completedTuesday.isCompleted)
         val streakDay2 = planRepo.computeStreak()
         assertEquals(2, streakDay2)
 

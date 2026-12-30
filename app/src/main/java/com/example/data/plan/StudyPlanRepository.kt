@@ -1342,7 +1342,10 @@ class StudyPlanRepository(
 
         val updated = tasks.map { task ->
             if (task.id == taskId) {
-                if (task.type == "flashcards" && task.targetCount == 0 && task.isCompleted) {
+                if (task.type == "quiz") {
+                    // Daily Mini-Quiz cannot be manually checked off; requires passing (>= 7/10).
+                    task
+                } else if (task.type == "flashcards" && task.targetCount == 0 && task.isCompleted) {
                     task
                 } else {
                     val nextCompleted = !task.isCompleted
